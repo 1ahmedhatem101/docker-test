@@ -1,0 +1,27 @@
+# 1. اسم الـ Pipeline بتاعتك
+name: CI/CD Build Test
+
+# 2. الزناد (الـ Trigger): امتى الـ Pipeline دي تصحى وتشتغل؟
+on:
+  push:
+    branches: [ main ] # هتشتغل أول ما تعمل push على برانش الـ main
+
+# 3. الأفعال (الـ Jobs) اللي الروبوت هيعملها
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest # بنقول لجيت هاب افتح سيرفر لينكس وهمي عندك عشان نشتغل عليه
+
+    steps:
+    # الخطوة أ: الروبوت بيدخل جوه كودك ويفتحه
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    # الخطوة ب: الروبوت بيتأكد إن دوكر ديسكتوب شغال عنده
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v3
+
+    # الخطوة ج: الروبوت بيجرب يبني الـ Docker Image عشان يتأكد إن مفيش إيرورز
+    - name: Test Docker Build
+      run: |
+        docker build -t test-app .
+        echo "تحديث: الـ Build نجح بنسبة 100% والكود سليم وجاهز للرفع!"
